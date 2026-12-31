@@ -105,7 +105,11 @@ async function loadCoupon(){
       .rpc('gc_lookup_coupon', { p_qr_token: token });
     const coupon = rows && rows[0];
 
-    if(error || !coupon){
+    if(error){
+      contentEl.innerHTML = '<div class="error-box">Could not load this coupon - check your connection and try again. (Do not assume this coupon is invalid.)</div>';
+      return;
+    }
+    if(!coupon){
       contentEl.innerHTML = '<div class="error-box">Coupon not found. Please check your link.</div>';
       return;
     }
